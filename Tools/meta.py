@@ -127,6 +127,51 @@ AudioImporter:
 MUSIC = AUDIO.replace("    loadType: 0", "    loadType: 2").replace("  loadInBackground: 0", "  loadInBackground: 1").replace("  3D: 1", "  3D: 0")
 
 
+# (08/12) Un MODELE 3D (.fbx, fait dans Blender par Tools/blender/kit.py) : l'importeur de
+# modeles d'Unity, sans animation, a l'echelle du fichier (1 m Blender = 1 unite), tangentes
+# calculees (la pierre a relief en a besoin). Unity complete les reglages absents.
+MODEL = """fileFormatVersion: 2
+guid: {guid}
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {{}}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+  importAnimation: 0
+  animationType: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
+
+
 def guid_for(path):
     return hashlib.md5(("fief:" + path.replace(os.sep, "/")).encode("utf-8")).hexdigest()
 
@@ -170,6 +215,8 @@ def main():
                 template = FONT
             elif name.lower().endswith(".shader"):
                 template = SHADER
+            elif name.lower().endswith(".fbx"):
+                template = MODEL
             elif name.lower().endswith((".txt", ".json", ".md")):
                 template = TEXT
             elif name.lower().endswith((".ogg", ".wav", ".mp3")) and "Resources/Music" in path.replace(os.sep, "/"):
